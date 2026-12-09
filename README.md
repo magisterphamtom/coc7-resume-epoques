@@ -50,7 +50,15 @@ Les résumés se trouvent dans `worlds/<monde>/resume/` (dossier de données de 
 
 ## Réglages
 
-- **Ouvrir le résumé à la connexion** (chaque utilisateur) : activé par défaut.
+- **Ouvrir le résumé à la connexion** (chaque utilisateur) : désactivé par défaut (1.4.0).
+
+## Cacher un résumé aux joueurs (Gardien)
+
+Dans la fenêtre des résumés, le bouton **« Cacher aux joueurs »** s'applique au résumé affiché : il disparaît entièrement chez les joueurs (ni onglet, ni ouverture). Le Gardien le voit toujours, avec un œil barré sur son onglet, et le révèle avec **« Montrer aux joueurs »**. Chaque séance se cache séparément. Le texte d'un résumé caché ne sert pas non plus à la mémoire de l'Assistant de l'investigateur (0.6.1 et plus).
+
+## Habillage
+
+Un seul habillage « dossier et tablette » pour les deux époques : papier de dossier, onglets de classeur, fiches cartonnées (polices Special Elite et Inter embarquées).
 
 ## Licence
 
