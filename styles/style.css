@@ -297,3 +297,205 @@
 .coc7-resume-epoques .rhe-lock[hidden] {
   display: none;
 }
+
+@font-face { font-family: "Special Elite"; src: url("../fonts/special-elite-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 800; src: url("../fonts/inter-latin-800-normal.woff2") format("woff2"); font-display: swap; }
+
+/* ===================================================================
+   Habillage « Dossier et tablette » (1933 + 2026 mélangés)
+   Papier de dossier, onglets de classeur pour les époques, pince,
+   cadre photo aux coins lumineux, fiches cartonnées pour les séances.
+   =================================================================== */
+.coc7-resume-epoques .rhe-root,
+.coc7-resume-epoques .rhe-root.rhe-modern {
+  --rhe-paper: #d8c7a0;
+  --rhe-paper-2: #cdb98d;
+  --rhe-paper-ink: #3a2810;
+  --rhe-paper-line: #9d8657;
+  --rhe-cyan: #4aa8e0;
+  --rhe-cyan-2: #8fe0ff;
+  --rhe-font: "Special Elite", "Courier New", monospace;
+  --rhe-bg: #17130e;
+  background: var(--rhe-bg);
+}
+
+/* Rangée d'onglets de classeur, au-dessus du dossier. */
+.coc7-resume-epoques .rhe-eras {
+  order: -1;
+  position: relative;
+  z-index: 1;
+  gap: 6px;
+  padding: 10px 28px 0;
+  background: transparent;
+  border-bottom: 0;
+}
+.coc7-resume-epoques .rhe-era {
+  flex: 0 0 auto;
+  height: auto;
+  padding: 7px 20px 8px;
+  margin-bottom: -1px;
+  font-family: var(--rhe-font);
+  font-size: 1.1rem;
+  letter-spacing: .03em;
+  line-height: 1.2;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid var(--rhe-paper-line);
+  border-bottom: 0;
+  color: #5b4524;
+  background: #c2ab7c;
+  box-shadow: none;
+  position: relative;
+}
+.coc7-resume-epoques .rhe-era.rhe-era-1933.active {
+  color: var(--rhe-paper-ink);
+  background: var(--rhe-paper);
+}
+.coc7-resume-epoques .rhe-era.rhe-era-modern {
+  margin-left: 8px;
+  color: var(--rhe-cyan-2);
+  background: #13303d;
+  border-color: var(--rhe-cyan);
+}
+.coc7-resume-epoques .rhe-era.rhe-era-modern.active {
+  background: #17415a;
+  box-shadow: 0 0 14px #4aa8e066;
+}
+.coc7-resume-epoques .rhe-era:not(.active) { filter: brightness(.82); }
+.coc7-resume-epoques .rhe-era:hover { border-color: var(--rhe-paper-ink); filter: none; }
+.coc7-resume-epoques .rhe-era.rhe-era-modern:hover { border-color: var(--rhe-cyan-2); }
+.coc7-resume-epoques .rhe-era .rhe-current { color: inherit; }
+.coc7-resume-epoques .rhe-era .rhe-new {
+  position: absolute;
+  right: -8px;
+  top: -9px;
+  padding: 2px 7px;
+  border-radius: 9px;
+  background: #ff9a4d;
+  color: #2a1204;
+  font: 800 .62rem/1.3 "Inter", "Segoe UI", sans-serif;
+  letter-spacing: .08em;
+}
+
+/* Le dossier : barre d'outils et corps sur papier. */
+.coc7-resume-epoques .rhe-toolbar {
+  position: relative;
+  padding: 14px 28px 8px;
+  background: var(--rhe-paper);
+  background-image: repeating-linear-gradient(0deg, rgba(90,60,20,.05) 0 2px, transparent 2px 5px);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  color: #5b4524;
+}
+.coc7-resume-epoques .rhe-toolbar::before {   /* la pince */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 110px;
+  height: 22px;
+  margin-left: -55px;
+  border-radius: 7px;
+  background: linear-gradient(#b9bec4, #6d737a);
+  box-shadow: 0 3px 6px #0008;
+  z-index: 3;
+  pointer-events: none;
+}
+.coc7-resume-epoques .rhe-toolbar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 80px;
+  height: 9px;
+  margin-left: -40px;
+  border-radius: 6px;
+  background: #40454b;
+  z-index: 4;
+  pointer-events: none;
+}
+.coc7-resume-epoques .rhe-toolbar button {
+  color: #5b4524;
+  background: #e8dbb9;
+  border: 1.5px solid #8b7448;
+  border-radius: 3px;
+}
+.coc7-resume-epoques .rhe-toolbar button:hover { background: #f4ecd6; color: var(--rhe-paper-ink); }
+.coc7-resume-epoques .rhe-toolbar .rhe-hint {
+  color: #5b4524;
+  font-family: var(--rhe-font);
+  opacity: .8;
+}
+.coc7-resume-epoques .rhe-toolbar .rhe-flip { color: var(--rhe-paper-ink); border-color: #8b7448; }
+.coc7-resume-epoques .rhe-toolbar .rhe-share {
+  color: var(--rhe-cyan-2);
+  background: #13303d;
+  border-color: var(--rhe-cyan);
+}
+.coc7-resume-epoques .rhe-toolbar .rhe-share:hover { background: #17415a; color: #fff; }
+
+.coc7-resume-epoques .rhe-body {
+  gap: 14px;
+  padding: 4px 28px 22px;
+  background: var(--rhe-paper);
+  background-image: repeating-linear-gradient(0deg, rgba(90,60,20,.05) 0 2px, transparent 2px 5px);
+}
+
+/* Cadre photo avec coins lumineux. */
+.coc7-resume-epoques .rhe-scroll {
+  border: 6px solid #f4ecd6;
+  box-shadow: 0 0 0 1px var(--rhe-paper-line), 0 8px 20px #0006;
+  background: #0c1d27;
+}
+.coc7-resume-epoques .rhe-scroll::before,
+.coc7-resume-epoques .rhe-scroll::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--rhe-cyan-2);
+  opacity: .9;
+  pointer-events: none;
+}
+.coc7-resume-epoques .rhe-scroll::before { left: 8px; top: 8px; border-right: 0; border-bottom: 0; }
+.coc7-resume-epoques .rhe-scroll::after { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+
+/* Séances : fiches cartonnées. */
+.coc7-resume-epoques .rhe-tabs {
+  flex: 0 0 11rem;
+  gap: 12px;
+  padding: 2px 0;
+  background: transparent;
+  border-left: 0;
+}
+.coc7-resume-epoques .rhe-tab {
+  gap: .15rem;
+  padding: .55rem .7rem;
+  color: var(--rhe-paper-ink);
+  font-family: var(--rhe-font);
+  background: #f1e8cf;
+  border: 1px solid var(--rhe-paper-line);
+  border-left: 8px solid #c9a24a;
+  border-radius: 0;
+  box-shadow: 0 3px 6px #0004;
+}
+.coc7-resume-epoques .rhe-tab:hover { background: #f8f1dc; border-color: var(--rhe-paper-ink); border-left-color: #c9a24a; }
+.coc7-resume-epoques .rhe-tab .rhe-tab-num { color: #8b6a2a; font-size: .75rem; letter-spacing: .1em; }
+.coc7-resume-epoques .rhe-tab .rhe-tab-title { font-size: .95rem; }
+.coc7-resume-epoques .rhe-tab.active {
+  background: #e5f4fb;
+  border-color: var(--rhe-cyan);
+  border-left: 8px solid #ff9a4d;
+  box-shadow: 0 0 0 1px var(--rhe-cyan), 0 3px 6px #0004;
+}
+.coc7-resume-epoques .rhe-tab .rhe-new {
+  align-self: flex-start;
+  margin-top: .2rem;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: #ff9a4d;
+  color: #2a1204;
+  font: 800 .6rem/1.4 "Inter", "Segoe UI", sans-serif;
+  letter-spacing: .08em;
+}
+.coc7-resume-epoques .rhe-none { color: #e8d9b0; }
