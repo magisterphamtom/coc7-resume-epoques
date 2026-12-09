@@ -24,6 +24,12 @@
     "Verso": "Verso",
     "Grand": "Voir en grand",
     "AideGrand": "Clic : retourner · Molette : zoom · Glisser : déplacer · Double-clic : revenir · Échap : fermer",
-    "Fermer": "Fermer"
+    "Fermer": "Fermer",
+    "Cacher": "Cacher aux joueurs",
+    "Montrer": "Montrer aux joueurs",
+    "CacheAuxJoueurs": "MJ : cache ou montre ce résumé aux joueurs (caché, ils ne le voient plus du tout)",
+    "CacheOk": "Résumé caché aux joueurs.",
+    "MontreOk": "Résumé visible par les joueurs.",
+    "CacheErreur": "Impossible de changer la visibilité (voir la console F12)."
   }
 }

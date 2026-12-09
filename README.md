@@ -16,6 +16,7 @@ Inspiré de [Résumé hebdomadaire](https://github.com/magisterphamtom/resume-he
 - **Onglets par séance sur le côté droit** de chaque époque, pour relire tous les résumés précédents.
 - **Zoom à la molette**, déplacement en glissant, double-clic pour ajuster ; l'image tient toujours dans la fenêtre.
 - **Voir en grand** : le bouton « Voir en grand » ouvre le résumé sur tout l'écran, hors de la fenêtre, aux couleurs de l'époque : zoom jusqu'à ×4, « Retourner » s'il y a un verso ; Échap, la croix ou un clic sur le fond pour fermer.
+- **Cacher un résumé aux joueurs** (MJ) : le bouton « Cacher aux joueurs » de la barre d'outils masque le résumé affiché, pour que les joueurs découvrent l'histoire par leurs personnages. Un résumé caché n'apparaît plus du tout chez les joueurs (ni onglet, ni ouverture automatique) ; le MJ le voit toujours, avec un repère 🚫👁 sur son onglet, et le montre quand il veut avec le même bouton. On peut aussi le cacher dès l'écriture avec `"cache": true` dans `index.json`.
 - **Bouton 📜** dans la barre de gauche pour rouvrir la fenêtre, et bouton MJ **Montrer à tous**.
 
 ## Installation
@@ -42,6 +43,7 @@ Les résumés se trouvent dans `worlds/<monde>/resume/` (dossier de données de 
 - `session` : numéro de la séance **dans son époque** (chaque époque a sa propre numérotation).
 - `fichier` : nom de l'image déposée dans le même dossier.
 - `verso` (facultatif) : seconde image de la séance, affichée par le bouton « Retourner ».
+- `cache` (facultatif) : `true` pour que le résumé reste invisible des joueurs jusqu'à ce que le MJ clique sur « Montrer aux joueurs ».
 - `date` (AAAA-MM-JJ) : sert à savoir quel résumé est le plus récent, toutes époques confondues.
 
 À chaque nouvelle séance : déposer l'image et ajouter une ligne à `index.json`. Les joueurs ne peuvent pas parcourir les fichiers, c'est pourquoi la liste est nécessaire.

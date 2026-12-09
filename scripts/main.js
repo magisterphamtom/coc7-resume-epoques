@@ -12,6 +12,18 @@ const DEFAULT_LABELS = { "1933": "1933", modern: "2025-2026" };
 /** Dossier des résumés du monde courant. */
 const baseDir = () => `worlds/${game.world.id}/resume`;
 
+/**
+ * Résumés cachés aux joueurs (réglage du monde, modifiable par le MJ) :
+ * { "1933:2": true } = le résumé de la séance 2 de l'époque 1933 n'est visible que du MJ.
+ * Les entrées de index.json peuvent aussi porter "cache": true.
+ */
+const hiddenKey = (entry) => `${entry.era}:${entry.session || entry.path}`;
+const getHidden = () => game.settings.get(MODULE_ID, "hidden") ?? {};
+const isHidden = (entry) => {
+  const flag = getHidden()[hiddenKey(entry)];
+  return flag === undefined ? !!entry.cache : !!flag;
+};
+
 /** Normalise le champ « epoque » de index.json : 1933 → "1933", tout le reste → "modern". */
 const normEra = (value) => (String(value ?? "").trim() === "1933" ? "1933" : "modern");
 
@@ -70,6 +82,7 @@ async function resolveAll() {
         order,
         session: Number(entry.session) || 0,
         titre: String(entry.titre ?? ""),
+        cache: entry.cache === true,
         date: String(entry.date ?? ""),
         path: `${baseDir()}/${entry.fichier}`,
         versoPath: entry.verso ? `${baseDir()}/${entry.verso}` : null,
@@ -78,6 +91,7 @@ async function resolveAll() {
     });
     const stamps = {};
     for (const era of ERAS) {
+      if (!game.user.isGM) byEra[era] = byEra[era].filter((entry) => !isHidden(entry));
       byEra[era].sort((x, y) => y.session - x.session || y.date.localeCompare(x.date) || x.order - y.order);
       const newest = byEra[era][0];
       if (!newest) continue;
@@ -136,7 +150,8 @@ class ResumeViewer extends HandlebarsApplicationMixin(ApplicationV2) {
       selectEra: ResumeViewer.#onSelectEra,
       flip: ResumeViewer.#onFlip,
       fullscreen: ResumeViewer.#onFullscreen,
-      share: ResumeViewer.#onShare
+      share: ResumeViewer.#onShare,
+      toggleHidden: ResumeViewer.#onToggleHidden
     }
   };
 
@@ -175,6 +190,7 @@ class ResumeViewer extends HandlebarsApplicationMixin(ApplicationV2) {
     this.entries = all.byEra[this.era].map((entry, i) => ({
       ...entry,
       index: i,
+      hidden: isHidden(entry),
       active: i === 0,
       isNew: i === 0 && all.stamps[this.era] !== seen[this.era],
       label: entry.session ? `S${entry.session}` : game.i18n.localize("RESUME_EPOQUES.Titre"),
@@ -198,6 +214,7 @@ class ResumeViewer extends HandlebarsApplicationMixin(ApplicationV2) {
       showEras: eras.length > 1,
       showTabs: this.entries.length > 1,
       hasVerso: !!this.entries[0]?.verso,
+      hiddenNow: !!this.entries[0]?.hidden,
       isGM: game.user.isGM,
       labels: this.#labels()
     };
@@ -212,6 +229,9 @@ class ResumeViewer extends HandlebarsApplicationMixin(ApplicationV2) {
       big: t("Grand"),
       hint: t("Aide"),
       share: t("Partager"),
+      hide: t("Cacher"),
+      unhide: t("Montrer"),
+      hiddenTip: t("CacheAuxJoueurs"),
       none: t("AucunResume"),
       new: t("Nouveau"),
       current: t("EpoqueEnCours"),
@@ -225,6 +245,7 @@ class ResumeViewer extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender?.(context, options);
     this.#markSeen();
     this.#setupZoom();
+    this.#syncHideButton();
   }
 
   /** Le résumé le plus récent d'une époque est « vu » dès qu'il est affiché. */
@@ -376,8 +397,41 @@ class ResumeViewer extends HandlebarsApplicationMixin(ApplicationV2) {
     this.entryIndex = Number(target.dataset.index);
     this.page = 0;
     this.#syncFlipButton();
+    this.#syncHideButton();
     img.addEventListener("load", () => this.zoomApi?.fit(), { once: true });
     img.src = entry.src;
+  }
+
+  /** Met à jour le bouton « Cacher aux joueurs » (MJ) et les cadenas des onglets. */
+  #syncHideButton() {
+    const button = this.element?.querySelector(".rhe-hide");
+    if (!button) return;
+    const hidden = !!this.entries[this.entryIndex]?.hidden;
+    button.classList.toggle("rhe-is-hidden", hidden);
+    const t = (key) => game.i18n.localize(`RESUME_EPOQUES.${key}`);
+    button.querySelector("i").className = `fa-solid ${hidden ? "fa-eye-slash" : "fa-eye"}`;
+    button.querySelector(".rhe-hide-label").textContent = hidden ? t("Montrer") : t("Cacher");
+    this.element.querySelectorAll(".rhe-tab").forEach((tab, i) => {
+      tab.querySelector(".rhe-lock")?.toggleAttribute("hidden", !this.entries[i]?.hidden);
+    });
+  }
+
+  /** MJ : cache ou montre aux joueurs le résumé affiché. */
+  static async #onToggleHidden() {
+    if (!game.user.isGM) return;
+    const entry = this.entries[this.entryIndex];
+    if (!entry) return;
+    const next = !entry.hidden;
+    try {
+      await game.settings.set(MODULE_ID, "hidden", { ...getHidden(), [hiddenKey(entry)]: next });
+    } catch (err) {
+      console.error(`${MODULE_ID} | Échec du réglage de visibilité`, err);
+      ui.notifications.error(game.i18n.localize("RESUME_EPOQUES.CacheErreur"));
+      return;
+    }
+    entry.hidden = next;
+    this.#syncHideButton();
+    ui.notifications.info(game.i18n.localize(next ? "RESUME_EPOQUES.CacheOk" : "RESUME_EPOQUES.MontreOk"));
   }
 
   /** Affiche ou cache le bouton « Retourner » selon que la séance a un verso. */
@@ -553,6 +607,22 @@ Hooks.once("init", () => {
     config: false,
     type: Object,
     default: {}
+  });
+
+  game.settings.register(MODULE_ID, "hidden", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: {},
+    onChange: () => {
+      // Les joueurs voient aussitôt la liste mise à jour ; le MJ garde sa vue (son bouton se met à jour seul).
+      if (game.user.isGM) return;
+      const viewer = foundry.applications.instances.get(VIEWER_ID);
+      if (viewer?.rendered) {
+        viewer.era = null;
+        viewer.render({ force: true });
+      }
+    }
   });
 
   game.settings.register(MODULE_ID, "autoOpen", {

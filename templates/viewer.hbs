@@ -8,6 +8,7 @@
     <span class="rhe-hint">{{labels.hint}}</span>
     {{#if isGM}}
     <button type="button" class="rhe-share" data-action="share"><i class="fa-solid fa-paper-plane"></i> {{labels.share}}</button>
+    <button type="button" class="rhe-hide {{#if hiddenNow}}rhe-is-hidden{{/if}}" data-action="toggleHidden" data-tooltip="{{labels.hiddenTip}}"><i class="fa-solid {{#if hiddenNow}}fa-eye-slash{{else}}fa-eye{{/if}}"></i> <span class="rhe-hide-label">{{#if hiddenNow}}{{labels.unhide}}{{else}}{{labels.hide}}{{/if}}</span></button>
     {{/if}}
   </div>
   {{#if showEras}}
@@ -26,7 +27,7 @@
     <nav class="rhe-tabs">
       {{#each entries}}
       <button type="button" class="rhe-tab {{#if active}}active{{/if}}" data-action="selectTab" data-index="{{index}}" data-tooltip="{{titre}}">
-        <span class="rhe-tab-num">{{label}}</span>
+        <span class="rhe-tab-num">{{label}} <i class="fa-solid fa-eye-slash rhe-lock" {{#unless hidden}}hidden{{/unless}}></i></span>
         {{#if titre}}<span class="rhe-tab-title">{{titre}}</span>{{/if}}
         {{#if isNew}}<span class="rhe-new">{{../labels.new}}</span>{{/if}}
       </button>
